@@ -1,0 +1,81 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+// I/N: 5.0.1.0.2.7.0,3
+// O/P: 5,1,2,7,3,0,0,0
+
+func main() {
+	ch := make(chan int, 5)
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		producer(ch)
+	}()
+	go func() {
+		defer wg.Done()
+		consumer(ch)
+	}()
+	go func() {
+		defer wg.Done()
+		producer(ch)
+	}()
+	wg.Wait()
+}
+
+func producer(ch chan<- int) {
+	reader := bufio.NewReader(os.Stdin)
+
+	for {
+		fmt.Println("enter number:")
+		input, _ := reader.ReadString('\n')
+		input = strings.TrimSpace(input)
+		num, err := strconv.Atoi(input)
+		if err != nil {
+			fmt.Println("invalid input")
+		}
+
+		ch <- num
+	}
+}
+
+func consumer(ch <-chan int) {
+	var arr []int
+
+	for {
+		select {
+		case num := <-ch:
+			arr = append(arr, num)
+			rearrange(arr)
+			fmt.Println("ouput:", arr)
+		case <-time.After(10 * time.Second):
+			fmt.Print("No input found")
+			return
+		}
+	}
+}
+
+func rearrange(nums []int) {
+	pos := 0
+	for i := 0; i < len(nums); i++ {
+		if nums[i] != 0 {
+			nums[pos] = nums[i]
+			pos = pos + 1
+		}
+	}
+	for pos < len(nums) {
+		nums[pos] = 0
+		pos = pos + 1
+	}
+
+}

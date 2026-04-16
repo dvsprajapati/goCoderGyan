@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-app
+spec:
+  replicas: 2   # ensures high availability (2 pods always running)
+  type: NodePort
+  selector:
+    matchLabels:
+      app: go-app
+  template:
+    metadata:
+      labels:
+        app: go-app
+    spec:
+      containers:
+      - name: go-container
+        image: go-app:latest
+        ports:
+        - containerPort: 8080
+
+# replicas: 2
+# → ensures high availability (2 pods always running)
+# selector + labels
+# → connects Deployment with Pods
+# template
+# → defines pod configuration
+# container
+# → runs Go app image        
