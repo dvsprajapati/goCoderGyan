@@ -11,7 +11,7 @@ func main() {
 	fmt.Println(p) // <nil>
 
 	// Trying to use nil pointer causes panic
-	// *p = 10            // panic: runtime error
+	// *p = 10     // panic: runtime error
 
 	// Safe way to check
 	if p == nil {
@@ -41,4 +41,14 @@ func main() {
 
 	// CANNOT write to nil map
 	// m["key"] = 10      // panic: assignment to entry in nil map
+
+	// interface
+	// An interface is nil only when both its dynamic type and dynamic value are nil. for more details under interface.md
+	var x interface{}
+	fmt.Println(x == nil) // true
+
+	var p1 *int = nil
+	x = p1
+	fmt.Println(x == nil) // false
+
 }

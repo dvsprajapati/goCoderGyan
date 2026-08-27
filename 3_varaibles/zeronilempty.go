@@ -33,7 +33,7 @@ func main() {
 	fmt.Println(len(arr)) // 0
 
 	mp := map[string]int{}
-	fmt.Println(mp)
+	fmt.Println(mp) // map[]
 
 	type Person struct {
 		Name string

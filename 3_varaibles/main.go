@@ -6,7 +6,7 @@ func main() {
 
 	fmt.Println("===Slice===")
 
-	var s1 []int // nil slice (with nil slice append work only not work like "s1[0] = 10")
+	var s1 []int // nil slice (with nil slice append work only not work like this way "s1[0] = 10")
 	s1 = append(s1, 10)
 	fmt.Println(s1)
 
